@@ -1,207 +1,484 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>无中轴骑行系统 | 中旺骑行（上海）科技有限公司</title>
+    <meta
+      name="description"
+      content="骑了20年自行车，才知道一直在和死点较劲。无中轴偏心曲柄系统，改变发力结构本身，让每一脚踩踏都参与发力。"
+    />
+    <style>
+      :root {
+        --bg: #070b14;
+        --bg-soft: #0c1322;
+        --card: rgba(16, 25, 43, 0.78);
+        --line: rgba(125, 162, 255, 0.24);
+        --text: #eaf2ff;
+        --muted: #9fb3d3;
+        --accent: #3e7bff;
+        --accent-2: #1cd3ff;
+        --ok: #41e0a1;
+      }
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+      * {
+        box-sizing: border-box;
+      }
 
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 20% 0%, #152542 0%, var(--bg) 40%, #05070d 100%);
+        scroll-behavior: smooth;
+      }
 
-<meta name="generator" content="Hexo 8.1.1"></head>
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(circle at center, black 32%, transparent 90%);
+      }
 
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      .container {
+        width: min(1120px, 92%);
+        margin: 0 auto;
+      }
+
+      .hero {
+        position: relative;
+        padding: 88px 0 72px;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -8%;
+        top: 14%;
+        width: 460px;
+        height: 460px;
+        background: radial-gradient(circle, rgba(62, 123, 255, 0.5), rgba(28, 211, 255, 0) 66%);
+        filter: blur(18px);
+        z-index: -1;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 14px;
+        color: #dbe7ff;
+        background: rgba(62, 123, 255, 0.1);
+        font-size: 13px;
+        letter-spacing: 0.03em;
+      }
+
+      h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(34px, 6vw, 62px);
+        line-height: 1.08;
+        letter-spacing: 0.02em;
+        max-width: 980px;
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 760px;
+        color: var(--muted);
+        font-size: clamp(16px, 2vw, 21px);
+        line-height: 1.8;
+      }
+
+      .cta-row {
+        margin-top: 34px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 12px;
+        padding: 0 22px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: 0.25s ease;
+      }
+
+      .btn-primary {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--accent), #5f8bff);
+        box-shadow: 0 10px 30px rgba(62, 123, 255, 0.34);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 34px rgba(62, 123, 255, 0.46);
+      }
+
+      .btn-secondary {
+        color: #cfe0ff;
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .btn-secondary:hover {
+        border-color: rgba(159, 192, 255, 0.58);
+        color: #f2f7ff;
+      }
+
+      .section {
+        padding: 26px 0;
+      }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(22, 34, 58, 0.72), rgba(11, 18, 33, 0.8));
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: clamp(20px, 4vw, 34px);
+        margin-bottom: 18px;
+        backdrop-filter: blur(8px);
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 3.6vw, 34px);
+      }
+
+      .panel p {
+        margin: 8px 0;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 18px;
+      }
+
+      .item h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .item ul {
+        margin: 0;
+        padding-left: 20px;
+        color: #c7d7f5;
+      }
+
+      .item li {
+        margin: 5px 0;
+        line-height: 1.65;
+      }
+
+      .highlight {
+        color: #ecf4ff;
+        font-weight: 700;
+      }
+
+      .quote {
+        margin: 16px 0 0;
+        border-left: 3px solid rgba(65, 224, 161, 0.65);
+        padding-left: 14px;
+        color: #d5e7ff;
+      }
+
+      .experience {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .exp-card {
+        background: linear-gradient(165deg, rgba(66, 111, 217, 0.16), rgba(28, 211, 255, 0.08));
+        border: 1px solid rgba(128, 184, 255, 0.35);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .exp-card strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #fff;
+        font-size: 18px;
+      }
+
+      .exp-card span {
+        color: #d5e3ff;
+        line-height: 1.7;
+      }
+
+      .scene-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+      }
+
+      .scene-list p {
+        margin: 0;
+        color: #d3e3ff;
+      }
+
+      .qr-wrap {
+        margin: 32px auto 18px;
+        width: min(320px, 88%);
+        text-align: center;
+      }
+
+      .qr {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        border-radius: 18px;
+        border: 1px dashed rgba(204, 221, 255, 0.7);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(77, 106, 171, 0.16));
+        display: grid;
+        place-items: center;
+        color: #e6f0ff;
+        font-size: 18px;
+        letter-spacing: 0.04em;
+      }
+
+      .qr-tip {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer {
+        padding: 26px 0 44px;
+        border-top: 1px solid rgba(143, 174, 240, 0.24);
+        margin-top: 36px;
+      }
+
+      .brand {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        color: #deebff;
+      }
+
+      .brand small {
+        display: block;
+        color: #a9bddf;
+        margin-bottom: 4px;
+      }
+
+      .phone {
+        color: var(--ok);
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      @media (max-width: 900px) {
+        .grid-2,
+        .experience,
+        .scene-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <span class="tag">无中轴骑行系统 · 结构升级方案</span>
+        <h1>骑了20年自行车，才知道一直在和“死点”较劲</h1>
+        <p class="lead">
+          你骑不快，可能不是腿的问题。真正影响效率的，往往是传统骑行结构中长期存在却被忽略的发力“死点”。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#animation">查看结构原理动画（30秒理解）</a>
+          <a class="btn btn-secondary" href="#trial">预约现场试骑体验</a>
+        </div>
       </div>
-    </div>
-  </div>
-</header>
+    </header>
 
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2025/12/19/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2025-12-19T06:29:21.295Z" itemprop="datePublished">2025-12-19</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2025/12/19/hello-world/">Hello World</a>
-    </h1>
-  
+    <main class="container">
+      <section class="section">
+        <div class="panel">
+          <h2>骑行中的真实困扰</h2>
+          <div class="grid grid-2">
+            <div class="item">
+              <h3>你是否遇到过这些问题？</h3>
+              <ul>
+                <li>起步卡顿</li>
+                <li>明明用力却不快</li>
+                <li>爬坡越来越累</li>
+                <li>踩踏有“空掉”的瞬间</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h3>问题核心</h3>
+              <p>
+                <span class="highlight">问题不在你，而在传统骑行结构。</span> 在传统自行车中，12点与6点位置会出现发力效率下降，造成动力断层。
+              </p>
+              <p class="quote">骑行变成断续发力，速度和体力都会被消耗。</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
+      <section class="section">
+        <div class="panel">
+          <h2>真正的问题：存在“发力死点”</h2>
+          <p>
+            在传统自行车中，<span class="highlight">12点（最上方）</span>与
+            <span class="highlight">6点（最下方）</span>被称为死点区。在这里会发生：发力无法有效推动车轮、力量转化效率下降、出现动力断层。
+          </p>
+          <p>
+            为什么会累？核心原因只有一个：
+            <span class="highlight">力的方向 ≠ 旋转方向</span>。就像推门时力量对准门轴，再用力也无法推动门。
+          </p>
+          <p>人体在死点位置同样如此：肌肉难以高效发力，输出效率下降，能量被浪费。</p>
+        </div>
+      </section>
 
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+      <section class="section">
+        <div class="panel">
+          <h2>传统方案，只是在“绕开问题”</h2>
+          <div class="grid grid-2">
+            <div class="item">
+              <h3>常见方式</h3>
+              <ul>
+                <li>椭圆牙盘</li>
+                <li>调整踏频</li>
+                <li>站姿摇车</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h3>本质结果</h3>
+              <ul>
+                <li>没有解决死点，只是降低影响</li>
+                <li>依然存在无力区</li>
+                <li>仍需额外体力补偿</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
+      <section class="section">
+        <div class="panel">
+          <h2>无中轴偏心曲柄系统</h2>
+          <p>我们做的不是优化，而是改变发力结构本身。</p>
+          <div class="grid grid-2">
+            <div class="item">
+              <h3>核心变化</h3>
+              <ul>
+                <li>改变力的传递路径</li>
+                <li>减少死点影响</li>
+                <li>提升踩踏连续性</li>
+              </ul>
+            </div>
+            <div class="item">
+              <h3>目标</h3>
+              <p><span class="highlight">让每一脚踩踏都参与发力。</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
+      <section class="section">
+        <div class="panel">
+          <h2>骑行体验的变化</h2>
+          <div class="experience">
+            <div class="exp-card">
+              <strong>🚦 起步</strong>
+              <span>一脚即可顺畅启动，不再卡顿。</span>
+            </div>
+            <div class="exp-card">
+              <strong>⛰ 爬坡</strong>
+              <span>持续输出，不再频繁摇车。</span>
+            </div>
+            <div class="exp-card">
+              <strong>⚡ 骑行</strong>
+              <span>动力连续，没有空踩感。</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+      <section class="section">
+        <div class="panel">
+          <h2>这不是优化，是结构升级</h2>
+          <p>
+            传统自行车结构存在200多年，解决的是“如何转动”，却没有解决“如何高效发力”。我们改变的是
+            <span class="highlight">人力 → 动力</span> 的转换方式。
+          </p>
+          <p>
+            当“死点”被弱化：能量损耗减少，发力更自然，输出更连续。这是骑行体验层面的底层升级。
+          </p>
+        </div>
+      </section>
 
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2025/12/19/hello-world/" data-id="cuid74o-VrEe7DNfdqPaj5Pxm" data-title="Hello World" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
+      <section class="section">
+        <div class="panel">
+          <h2>适合所有骑行场景</h2>
+          <div class="scene-list">
+            <p>🚴‍♂️ 爬坡骑行者 → 更省力</p>
+            <p>🚴‍♂️ 公路骑行者 → 更稳定</p>
+            <p>🚴‍♂️ 城市通勤 → 更轻松</p>
+            <p>🚴‍♂️ 骑行爱好者 → 全新体验</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="animation">
+        <div class="panel">
+          <h2>真正的差异，在骑上去的那一刻</h2>
+          <p>👉 查看结构原理动画（30秒理解）</p>
+          <p id="trial">👉 预约现场试骑体验</p>
+
+          <div class="qr-wrap">
+            <div class="qr">扫码了解 / 预约试骑</div>
+            <p class="qr-tip">请将品牌二维码置于此区域（建议 1:1 高清图）</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container brand">
+        <div>
+          <small>品牌信息</small>
+          <div>中旺骑行（上海）科技有限公司</div>
+        </div>
+        <div>
+          <small>联系人</small>
+          <div>杨先生</div>
+        </div>
+        <div>
+          <small>联系电话</small>
+          <a class="phone" href="tel:13262575956">13262575956</a>
+        </div>
+      </div>
     </footer>
-  </div>
-  
-</article>
-
-
-
-  
-
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-
-  
-    
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/12/">December 2025</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2025/12/19/hello-world/">Hello World</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2025 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
-</body>
+  </body>
 </html>
